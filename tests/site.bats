@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Static checks for the proximity.guru site.
 
-PAGES="index.html privacy.html support.html 404.html"
+PAGES="index.html privacy.html proximity-music-privacy.html support.html 404.html"
 
 setup() {
   SITE="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
@@ -150,7 +150,7 @@ PY
 }
 
 @test "location is Silverdale on every page and the mailing address is on the home page" {
-  for page in index.html privacy.html support.html 404.html; do
+  for page in $PAGES; do
     grep -q 'Silverdale, Washington' "$page"
   done
   grep -q '522 W Riverside Ave Ste N' index.html
@@ -159,4 +159,11 @@ PY
 
 @test "company documents folder is ignored by git" {
   grep -q '^proximitysoftwarefactoryllc/$' .gitignore
+}
+
+@test "the Proximity Music policy says the app collects nothing, is linked from the general policy and gives the contact" {
+  grep -q 'does not collect, share or sell any information' proximity-music-privacy.html
+  grep -q 'never recorded, saved or sent anywhere' proximity-music-privacy.html
+  grep -q 'mailto:info@proximity.guru' proximity-music-privacy.html
+  grep -q 'href="/proximity-music-privacy.html"' privacy.html
 }

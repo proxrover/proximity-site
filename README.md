@@ -6,6 +6,7 @@ Public website for Proximity Software Factory LLC. Plain HTML and CSS, no build 
 |---|---|
 | `index.html` | Home page |
 | `privacy.html` | Privacy policy (linked from App Store listings) |
+| `proximity-music-privacy.html` | Proximity Music's own policy: the app collects nothing (App Store Connect privacy URL) |
 | `support.html` | Support page (linked from App Store listings) |
 | `404.html` | Not-found page served by GitHub Pages |
 | `styles.css` | All styles |
@@ -15,7 +16,7 @@ Public website for Proximity Software Factory LLC. Plain HTML and CSS, no build 
 ## Editing
 
 Edit the HTML directly and open it in a browser. The header and footer blocks are
-identical on all four pages and the checks fail when they drift. Copy on the home
+identical on all five pages and the checks fail when they drift. Copy on the home
 page follows `STYLE.md` in `~/git/ai-agents` (third person, present tense, no filler);
 extract the prose and run that repo's `tests/style_lint.py` on it after a copy change.
 When an app ships, add it to the Apps section of `index.html` with its App Store link,
